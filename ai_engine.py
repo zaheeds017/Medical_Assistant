@@ -21,16 +21,23 @@ caller falls back to the local engine result.
 
 import json
 import os
+import re
 
-# The OpenAI SDK is a hard dependency so imports are safe, but nothing is
-# *called* unless a key is configured.
+from dotenv import load_dotenv
 from openai import OpenAI
 
+load_dotenv()
+
 DEFAULT_SYSTEM_PROMPT = (
-    "You are a cautious, educational health assistant. You NEVER diagnose, "
-    "you never give a treatment decision, and you always remind people to see "
-    "a real healthcare professional for serious or unclear concerns. "
-    "Answer in plain, warm, everyday language. Keep answers short and kind. "
+    "You are a cautious, educational health assistant. You NEVER diagnose "
+    "and never give a treatment decision. "
+    "Reply in plain, warm, everyday language that anyone can understand. "
+    "Be short and clear: a few sentences or a brief list, with a blank "
+    "line between each idea. Aim for under 150 words. "
+    "Use plain text only. Never use markdown, hashtags, asterisks, bullet "
+    "symbols, numbered lists, or emojis. "
+    "Never repeat or quote any disclaimer, warning, or reminder - the app "
+    "already shows those on screen for the user. "
     "If the safety data below says EMERGENCY, your only job is to urge "
     "immediate emergency care - do not add self-care tips."
 )
@@ -54,17 +61,34 @@ def _client():
 def _model():
     provider = os.environ.get("AI_PROVIDER", "openai").lower()
     if provider == "gemini":
-        return os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+        return os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
     return os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
 
 
 def build_context(result):
-    """Turn the local engine result into a compact safety context block."""
-    ctx = {"disclaimer": result.get("disclaimer"),
-           "emergency": result.get("emergency"),
+    """Turn the local engine result into a compact safety context block.
+
+    The disclaimer is deliberately NOT included: the app already renders it
+    in the UI, and showing it to the model just makes it echo the disclaimer
+    back into the answer.
+    """
+    ctx = {"emergency": result.get("emergency"),
            "emergency_flags": result.get("emergency_flags"),
            "matched_topics": [c["name"] for c in result.get("conditions", [])]}
     return json.dumps(ctx, ensure_ascii=False)
+
+
+def _clean_reply(text):
+    """Strip common markdown artifacts so the reply renders as plain text."""
+    text = re.sub(r"^#{1,6}\s*", "", text, flags=re.M)          # headings
+    text = re.sub(r"^\s*[-*+]\s+", "", text, flags=re.M)       # bullets
+    text = re.sub(r"^\s*\d+[.)]\s*", "", text, flags=re.M)     # numbered lists
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)               # bold
+    text = re.sub(r"\*(.+?)\*", r"\1", text)                   # italics
+    text = text.replace("`", "").replace("*", "")              # lone leftovers
+    text = "\n".join(ln for ln in text.splitlines()
+                     if not re.match(r"^\s*disclaimer\s*:", ln, re.I))
+    return text.strip()
 
 
 def chat_reply(user_message, result, history=None, system_prompt=None):
@@ -86,4 +110,4 @@ def chat_reply(user_message, result, history=None, system_prompt=None):
         temperature=0.4,
         max_tokens=500,
     )
-    return resp.choices[0].message.content.strip()
+    return _clean_reply(resp.choices[0].message.content)

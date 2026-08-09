@@ -25,9 +25,22 @@
     {
       "name": "Fever",
       "keywords": ["fever", "high temperature", "chills", "feeling hot", "shivering"],
-      "info": "A raised body temperature is often the body's response to an infection.",
-      "self_care": ["Rest and stay hydrated", "Dress lightly and keep the room cool", "Over-the-counter fever reducers may help (follow the label)"],
-      "see_doctor_if": ["Fever above 39.4 C / 103 F", "Fever lasting more than 3 days", "Fever with a stiff neck, rash, or confusion"],
+      "info": "Fever and chills are common ways your body responds to an underlying issue, most frequently an infection (such as a virus or bacteria). When your body temperature rises, your muscles may contract and relax rapidly to generate heat, which is what you experience as chills.",
+      "self_care": [
+        "Drink plenty of fluids (water, broth, or electrolyte drinks) to prevent dehydration, as fever makes you lose fluids faster",
+        "Rest - give your body the energy it needs to recover",
+        "Wear lightweight clothing and keep the room at a comfortable temperature; avoid heavy blankets, which can push your temperature higher",
+        "Over-the-counter fever reducers like acetaminophen or ibuprofen may help - always follow the dosage instructions on the label",
+        "Never give aspirin to children or teenagers due to the risk of Reye's syndrome"
+      ],
+      "see_doctor_if": [
+        "Fever above 39.4 C / 103 F, or a fever that does not respond to medication",
+        "Fever lasting more than 3 days",
+        "Fever with a stiff neck, severe headache, confusion, or a new unexplained rash",
+        "Fever with persistent vomiting or seizures",
+        "You have an underlying health condition (weakened immune system, heart disease, or diabetes)",
+        "Fever accompanied by localized pain"
+      ],
       "important_warnings": true
     },
     {

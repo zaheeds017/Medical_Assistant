@@ -16,9 +16,13 @@ Local test:  python app.py   (opens http://127.0.0.1:5000)
 """
 
 import os
+import re
 
+from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template_string, request, session
 from markupsafe import escape
+
+load_dotenv()
 
 import ai_engine
 import medical_engine as engine
@@ -28,7 +32,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 info = engine.load_info()
 
-PAGE = """<!doctype html>
+PAGE = r"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -87,7 +91,8 @@ PAGE = """<!doctype html>
     display: flex; flex-direction: column; gap: 12px;
     max-height: 58vh; overflow-y: auto; padding: 6px 2px 12px;
   }
-  .msg { max-width: 78%; padding: 10px 14px; border-radius: 14px; line-height: 1.45; }
+  .msg { max-width: 78%; padding: 10px 14px; border-radius: 14px; line-height: 1.45;
+    white-space: pre-wrap; word-break: break-word; }
   .msg.user {
     align-self: flex-end; background: var(--teal); color: #fff;
     border-bottom-right-radius: 4px;
@@ -101,6 +106,7 @@ PAGE = """<!doctype html>
   .msg.user .role { color: rgba(255,255,255,.75); }
   .msg ul { margin: 6px 0 0; padding-left: 18px; }
   .msg li { margin: 2px 0; }
+  .msg p { margin: 4px 0; }
   .msg h3 { margin: 10px 0 4px; font-size: 1rem; color: var(--ink); }
   .msg strong { color: inherit; }
   .badge {
@@ -148,7 +154,7 @@ PAGE = """<!doctype html>
   </div>
 </header>
 <main>
-  <div class="disclaimer"><strong>Disclaimer:</strong> __DISCLAIMER__</div>
+  <div class="disclaimer"><strong>Disclaimer:</strong> {{ disclaimer }}</div>
 
   <div class="toolbar">
     <button class="chip" data-prompt="I have a runny nose, sore throat and a mild cough">&#128169; Cold &amp; cough</button>
@@ -164,7 +170,7 @@ PAGE = """<!doctype html>
     <p id="emergency-msg"></p>
   </div>
 
-  <div id="chat">__HISTORY__</div>
+  <div id="chat">{{ history|safe }}</div>
 
   <form id="chat-form" autocomplete="off">
     <textarea id="input" placeholder="Describe how you are feeling in plain words... e.g. runny nose, sore throat and a mild cough"></textarea>
@@ -172,7 +178,7 @@ PAGE = """<!doctype html>
   </form>
 
   <p class="foot">
-    <strong>Today's tip:</strong> __TIP__<br><br>
+    <strong>Today's tip:</strong> {{ tip }}<br><br>
     When software touches health, being honest about its limits matters more than looking clever.
     This app always shows a disclaimer, never claims to diagnose, and checks for emergency red-flags first.
     Replies are marked with their source: an AI model (when an API key is configured) or the built-in
@@ -248,8 +254,8 @@ PAGE = """<!doctype html>
     } else if (data.severity === "unknown") {
       html += "<span class='badge unknown'>Could not match a topic</span><br>";
     }
-    html += escapeHtml(data.message);
-    if (data.conditions && data.conditions.length) {
+    html += renderText(data.message);
+    if (data.source !== "ai" && data.conditions && data.conditions.length) {
       html += data.conditions.map(c =>
         "<h3>" + escapeHtml(c.name) + "</h3>" +
         "<div>" + escapeHtml(c.info) + "</div>" +
@@ -262,6 +268,32 @@ PAGE = """<!doctype html>
     html += "<br><span style='color:#5b6b7a;font-size:.78rem'>Source: " +
             (data.source === "ai" ? "AI model (LLM)" : "Built-in knowledge base") + "</span>";
     addMsg("bot", html);
+  }
+
+  function renderText(s) {
+    s = escapeHtml(s);
+    const lines = s.split("\n");
+    const out = [];
+    let list = null;
+    const close = () => { if (list) { out.push(list === "ul" ? "</ul>" : "</ol>"); list = null; } };
+    for (const raw of lines) {
+      const line = raw.trim();
+      let m = line.match(/^(#{1,3})\s+(.*)$/);
+      if (m) { close(); out.push("<h3>" + m[2] + "</h3>"); continue; }
+      m = line.match(/^[-*]\s+(.*)$/);
+      if (m) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; }
+               out.push("<li>" + m[1] + "</li>"); continue; }
+      m = line.match(/^\d+[.)]\s+(.*)$/);
+      if (m) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; }
+               out.push("<li>" + m[1] + "</li>"); continue; }
+      if (line === "") { close(); out.push("<br>"); continue; }
+      close(); out.push("<p>" + line + "</p>");
+    }
+    close();
+    let html = out.join("");
+    html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, "<em>$1</em>");
+    return html;
   }
 
   function escapeHtml(s) {
@@ -289,6 +321,55 @@ PAGE = """<!doctype html>
 """
 
 
+def render_text(text):
+    """Minimal markdown-ish to HTML: escape first, then headers, lists, newlines."""
+    text = escape(text)
+    lines = text.splitlines()
+    out = []
+    in_list = None
+
+    def close():
+        nonlocal in_list
+        if in_list:
+            out.append("</ul>" if in_list == "ul" else "</ol>")
+            in_list = None
+
+    for raw in lines:
+        line = raw.strip()
+        m = re.match(r"^(#{1,3})\s+(.*)$", line)
+        if m:
+            close()
+            out.append("<h3>%s</h3>" % m.group(2))
+            continue
+        m = re.match(r"^[-*]\s+(.*)$", line)
+        if m:
+            if in_list != "ul":
+                close()
+                out.append("<ul>")
+                in_list = "ul"
+            out.append("<li>%s</li>" % m.group(1))
+            continue
+        m = re.match(r"^\d+[.)]\s+(.*)$", line)
+        if m:
+            if in_list != "ol":
+                close()
+                out.append("<ol>")
+                in_list = "ol"
+            out.append("<li>%s</li>" % m.group(1))
+            continue
+        if not line:
+            close()
+            out.append("<br>")
+            continue
+        close()
+        out.append("<p>%s</p>" % line)
+    close()
+    html = "\n".join(out)
+    html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
+    html = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<em>\1</em>", html)
+    return html
+
+
 def render_history(messages):
     """Render the session conversation as chat bubbles."""
     if not messages:
@@ -296,7 +377,7 @@ def render_history(messages):
     out = []
     for msg in messages:
         role = "user" if msg["role"] == "user" else "bot"
-        body = escape(msg["content"])
+        body = escape(msg["content"]) if role == "user" else render_text(msg["content"])
         out.append('<div class="msg %s"><div class="role">%s</div>%s</div>'
                    % (role, "You" if role == "user" else "MediAssist", body))
     return "\n".join(out)
