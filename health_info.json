@@ -1,0 +1,124 @@
+{
+  "disclaimer": "This is an EDUCATIONAL demo, not medical advice. It cannot diagnose you. Always consult a qualified healthcare professional for any health concern. In an emergency, call your local emergency number immediately.",
+  "emergency_flags": [
+    "chest pain", "chest pressure", "tightness in the chest", "difficulty breathing",
+    "shortness of breath", "trouble breathing", "cannot breathe", "not breathing",
+    "severe bleeding", "bleeding that won't stop", "coughing blood", "vomiting blood",
+    "blood in stool", "blood in urine", "fainting", "loss of consciousness",
+    "unconscious", "not waking", "seizure", "convulsions", "face drooping",
+    "slurred speech", "sudden numbness", "sudden weakness", "sudden confusion",
+    "sudden blurred vision", "sudden severe headache", "worst headache of my life",
+    "suicidal", "suicide", "want to die", "hurt myself", "severe allergic reaction",
+    "throat closing", "swelling of the tongue", "stiff neck with fever",
+    "high fever with a rash", "choking", "can't swallow", "poison", "overdose",
+    "severe abdominal pain", "worst pain i have ever felt", "blue lips",
+    "cold and clammy skin", "severe burns", "deep cut"
+  ],
+  "conditions": [
+    {
+      "name": "Common cold",
+      "keywords": ["runny nose", "sneezing", "congestion", "stuffy nose", "sore throat", "cold"],
+      "info": "A mild viral infection of the nose and throat. Usually clears up on its own in 7-10 days.",
+      "self_care": ["Rest and drink plenty of fluids", "Use saline nasal spray for congestion", "Warm fluids can soothe a sore throat"],
+      "see_doctor_if": ["Symptoms last more than 10 days", "High fever (above 39 C / 102 F)", "Difficulty breathing"]
+    },
+    {
+      "name": "Fever",
+      "keywords": ["fever", "high temperature", "chills", "feeling hot", "shivering"],
+      "info": "A raised body temperature is often the body's response to an infection.",
+      "self_care": ["Rest and stay hydrated", "Dress lightly and keep the room cool", "Over-the-counter fever reducers may help (follow the label)"],
+      "see_doctor_if": ["Fever above 39.4 C / 103 F", "Fever lasting more than 3 days", "Fever with a stiff neck, rash, or confusion"],
+      "important_warnings": true
+    },
+    {
+      "name": "Headache",
+      "keywords": ["headache", "head pain", "migraine", "head hurts", "pressure in my head"],
+      "info": "Most headaches are tension-type and not dangerous, though they can be uncomfortable.",
+      "self_care": ["Rest in a quiet, dark room", "Drink water - dehydration is a common trigger", "Reduce screen time and take breaks"],
+      "see_doctor_if": ["A sudden, severe 'worst ever' headache", "Headache with fever and a stiff neck", "Headache after a head injury"]
+    },
+    {
+      "name": "Cough",
+      "keywords": ["cough", "coughing", "dry cough", "chesty cough", "wet cough"],
+      "info": "A cough helps clear the airways. Most coughs from a cold get better within a couple of weeks.",
+      "self_care": ["Stay hydrated and try warm honey water (not for infants under 1 year)", "Use a humidifier", "Avoid smoke and irritants"],
+      "see_doctor_if": ["A cough lasting more than 3 weeks", "Coughing up blood", "Cough with breathlessness or chest pain"]
+    },
+    {
+      "name": "Sore throat",
+      "keywords": ["sore throat", "scratchy throat", "painful swallowing", "throat pain", "swollen tonsils"],
+      "info": "A sore throat is usually viral and improves on its own within a week.",
+      "self_care": ["Warm drinks and honey (not for infants under 1 year)", "Gargle with warm salt water", "Rest your voice and stay hydrated"],
+      "see_doctor_if": ["Severe pain or trouble swallowing liquids", "A sore throat lasting more than a week", "A sore throat with a high fever and no cold symptoms"]
+    },
+    {
+      "name": "Allergies (hay fever)",
+      "keywords": ["allergy", "allergies", "hay fever", "itchy eyes", "sneezing fits", "pollen"],
+      "info": "Allergic rhinitis is an immune reaction to things like pollen or dust, causing sneezing and an itchy, runny nose.",
+      "self_care": ["Keep windows closed on high-pollen days", "Rinse your nose with saline", "Avoid known triggers and change clothes after being outside"],
+      "see_doctor_if": ["Symptoms do not improve with over-the-counter remedies", "Allergy symptoms interfere with daily life", "You get shortness of breath or wheezing"]
+    },
+    {
+      "name": "Heartburn (acid reflux)",
+      "keywords": ["heartburn", "acid reflux", "burning in the chest", "indigestion", "acid in my throat"],
+      "info": "Heartburn is a burning feeling behind the breastbone, often after eating, from stomach acid moving up.",
+      "self_care": ["Eat smaller meals and avoid lying down right after eating", "Avoid spicy, fatty, or acidic foods", "Raise the head of your bed and wait 2-3 hours before lying down"],
+      "see_doctor_if": ["Heartburn happens very often", "Symptoms are new and feel like chest pressure", "You have trouble swallowing or weight loss you cannot explain"]
+    },
+    {
+      "name": "Dehydration",
+      "keywords": ["dehydration", "thirsty", "dry mouth", "dark urine", "dizziness when standing", "not urinating"],
+      "info": "Dehydration happens when you lose more fluids than you take in, common in hot weather or during illness.",
+      "self_care": ["Sip water or an oral rehydration solution regularly", "Rest somewhere cool if you were in the heat", "Drink more during and after exercise or illness"],
+      "see_doctor_if": ["Very dark urine or no urine for many hours", "Confusion or extreme weakness", "You cannot keep fluids down at all"],
+      "important_warnings": true
+    },
+    {
+      "name": "Insomnia",
+      "keywords": ["insomnia", "can't sleep", "trouble sleeping", "difficulty falling asleep", "waking up at night"],
+      "info": "Insomnia is trouble falling or staying asleep, and is very common during stress.",
+      "self_care": ["Keep a consistent sleep and wake time", "Avoid screens and caffeine in the evening", "Keep the bedroom dark, cool, and quiet"],
+      "see_doctor_if": ["Poor sleep lasts more than a few weeks", "You feel very low or hopeless", "Sleepiness makes it unsafe to drive or work"]
+    },
+    {
+      "name": "Constipation",
+      "keywords": ["constipation", "hard stool", "straining", "not pooping", "infrequent bowel movements"],
+      "info": "Constipation means infrequent or difficult bowel movements, often from diet or low activity.",
+      "self_care": ["Drink more water and eat more fiber (fruit, veg, whole grains)", "Move regularly - light walking helps", "Do not delay going to the bathroom"],
+      "see_doctor_if": ["Constipation lasts more than two weeks", "You have blood in your stool", "You have severe belly pain or vomiting"]
+    },
+    {
+      "name": "Earache",
+      "keywords": ["earache", "ear pain", "blocked ear", "ringing in the ears", "ear infection"],
+      "info": "Ear pain is common with colds or pressure changes and often settles on its own.",
+      "self_care": ["Rest upright to help drain the ear", "A warm cloth over the ear can be soothing", "Use over-the-counter pain relief (follow the label)"],
+      "see_doctor_if": ["Severe pain or hearing loss", "Ear pain with fever", "Discharge or fluid leaking from the ear"]
+    },
+    {
+      "name": "Fatigue",
+      "keywords": ["tired", "fatigue", "exhausted", "no energy", "sleepy all the time", "worn out"],
+      "info": "Feeling unusually tired can come from poor sleep, stress, diet, or mild illness.",
+      "self_care": ["Keep a regular sleep routine", "Stay active during the day - short walks help", "Eat regular meals and stay hydrated"],
+      "see_doctor_if": ["Fatigue lasts more than two weeks", "You have unexplained weight loss", "You also have chest pain, breathlessness, or fever"]
+    },
+    {
+      "name": "Muscle strain",
+      "keywords": ["muscle pain", "sore muscles", "back pain", "sprain", "strain", "pulled muscle", "torn muscle"],
+      "info": "Minor muscle or joint strains are common after exercise or awkward movements.",
+      "self_care": ["Rest the area and apply ice for the first 24-48 hours", "Gentle stretching once the sharp pain eases", "Over-the-counter pain relief may help (follow the label)"],
+      "see_doctor_if": ["You cannot move or bear weight on the area", "Severe swelling or deformity", "Pain that does not improve in a week"]
+    }
+  ],
+  "health_tips": [
+    "Drink water regularly - mild thirst already means you are a little dehydrated.",
+    "Walk briskly for at least 30 minutes a day to keep your heart and mood healthy.",
+    "Aim for 7-9 hours of sleep; a regular bedtime beats a long lie-in.",
+    "Eat a rainbow of fruit and vegetables for a wider range of nutrients.",
+    "Wash your hands often, especially before eating and after being in crowded places.",
+    "Take a 2-minute stretch break for every hour of sitting at a desk.",
+    "Get fresh air and natural light early in the day to help your sleep rhythm.",
+    "Keep a simple home first-aid kit: plasters, antiseptic, thermometer, and pain relief.",
+    "Limit caffeine after mid-afternoon so it does not steal your sleep.",
+    "Listen to your body - rest before you feel completely worn out."
+  ]
+}
